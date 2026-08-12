@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f7d32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Jugoterapia · XentroPlus</title>
+<style>
+:root{--green:#2f7d32;--dark:#173522;--soft:#edf7ee;--soft2:#f7fbf7;--muted:#68776c;--border:#dce8dd;--white:#fff;--pink:#fff1f6;--purple:#f5f0ff;--orange:#fff4e5;--blue:#edf7ff;--yellow:#fff9df;--shadow:0 8px 26px rgba(25,74,38,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f7f3;color:var(--dark);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input{font:inherit}
+.app{max-width:900px;margin:auto;min-height:100vh;background:var(--white)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 16px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:45px;height:45px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:26px}
+.brand h1{font-size:21px;margin:0;color:var(--green)} .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+main{padding:16px 16px 94px}
+.hero{background:linear-gradient(135deg,#eaf7eb,#fff8e7);border:1px solid #d9ead9;border-radius:24px;padding:20px}
+.hero h2{font-size:27px;margin:0 0 7px} .hero p{margin:0;color:var(--muted);line-height:1.45}
+.search{margin-top:15px;width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:white;outline:none}
+.search:focus{border-color:var(--green)}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 2px 11px}
+.section-title h3{margin:0;font-size:19px} .section-title span{font-size:12px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cat{border:1px solid var(--border);background:white;border-radius:14px;padding:10px 6px;cursor:pointer;color:var(--dark);font-size:12px;min-height:62px}
+.cat.active{background:var(--soft);border-color:#8fbd93;color:var(--green);font-weight:700}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.quick button{border:1px solid var(--border);background:white;border-radius:16px;padding:13px;text-align:left;cursor:pointer}
+.quick b,.quick span{display:block} .quick b{margin-top:6px} .quick span{font-size:12px;color:var(--muted);margin-top:3px}
+.list{display:grid;gap:10px}
+.card{border:1px solid var(--border);border-radius:17px;padding:14px;background:white;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:left;width:100%;color:var(--dark)}
+.icon{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:25px;flex:0 0 48px}
+.cardtext{flex:1} .cardtext b{display:block;font-size:15px} .cardtext span{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.chev{font-size:22px;color:#91a095}
+.detail{display:none;border:1px solid var(--border);border-radius:20px;background:white;padding:16px;margin-top:15px;box-shadow:var(--shadow);scroll-margin-top:78px}
+.detail.show{display:block}
+.detailtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.badge{display:inline-block;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--green);font-size:11px;font-weight:700}
+.detail h2{font-size:23px;margin:7px 0 3px} .detail .page{font-size:12px;color:var(--muted)}
+.favorite{border:1px solid var(--border);background:white;border-radius:12px;padding:9px 11px;cursor:pointer;font-size:20px}
+.favorite.on{background:#fff1f3;color:#c53050}
+.panel{margin-top:13px;border-radius:15px;padding:13px;background:var(--soft2);border:1px solid var(--border)}
+.panel h4{margin:0 0 7px;font-size:14px;color:var(--green)} .panel p{margin:0;line-height:1.52} .panel ul{margin:0;padding-left:20px;line-height:1.55}
+.source-note{background:#fff8e8;border-color:#f1dfb8}
+.warning{margin-top:17px;padding:13px;border-radius:15px;background:#f4f5f4;color:#59675d;font-size:12px;line-height:1.5}
+.infoGrid{display:grid;gap:10px}
+.infoCard{border:1px solid var(--border);border-radius:16px;padding:13px;background:white}
+.infoCard b{display:block;margin-bottom:4px} .infoCard p{margin:0;color:var(--muted);line-height:1.45}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+.view{display:none} .view.active{display:block}
+.closebtn{margin-top:13px;width:100%;border:0;background:var(--green);color:white;border-radius:13px;padding:11px;cursor:pointer}
+.reset{border:1px solid var(--border);background:white;color:#765;border-radius:12px;padding:9px 11px;cursor:pointer}
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(900px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:60}
+.bottom button{background:none;border:0;color:var(--muted);font-size:10px;cursor:pointer;padding:4px}
+.bottom b{display:block;font-size:18px;margin-bottom:2px} .bottom button.active{color:var(--green);font-weight:700}
+a.web{color:var(--green);font-weight:700;text-decoration:none}
+@media(max-width:520px){.categories{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:23px}}
+@media(min-width:680px){main{padding-left:24px;padding-right:24px}.quick{grid-template-columns:repeat(4,1fr)}.infoGrid{grid-template-columns:repeat(2,1fr)}}
+
+.filterbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.clearfilters{border:1px solid var(--border);background:#fff;color:var(--green);border-radius:12px;padding:9px 11px;font-weight:700;cursor:pointer}
+.clearfilters:active{transform:translateY(1px)}
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.catalog .infoCard{min-height:70px}
+@media(min-width:680px){.catalog{grid-template-columns:repeat(4,1fr)}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">🍹</div><div><h1>Jugoterapia</h1><p>Por una vida sana · XentroPlus</p></div></div></header>
+
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <h2>¿Qué necesitas hoy?</h2>
+    <p>Explora el contenido del eBook de Jugoterapia por categoría, ingrediente o tema.</p>
+    <input id="search" class="search" type="search" placeholder="Buscar: gastritis, zanahoria, cabello...">
+  </div>
+
+  <div class="section-title"><h3>Accesos rápidos</h3><span>Contenido del eBook</span></div>
+  <div class="quick">
+    <button data-go="recipes"><span>🥤</span><b>Recetas y temas</b><span>Todo el índice en un solo lugar</span></button>
+    <button data-go="fasting"><span>🌅</span><b>Jugos en ayunas</b><span>Frutas destacadas en el libro</span></button>
+    <button data-go="info"><span>📘</span><b>Guía básica</b><span>Beneficios y reglas de oro</span></button>
+    <button data-go="favorites"><span>❤️</span><b>Favoritos</b><span>Guarda tus fichas preferidas</span></button>
+  </div>
+
+  <div class="section-title"><h3>¿Qué buscas?</h3><span id="totalCount"></span></div>
+  <div class="categories" id="homeCats"></div>
+
+  <div class="section-title"><h3>Destacados</h3><span>Seleccionados del eBook</span></div>
+  <div class="list" id="featured"></div>
+
+  <div class="warning"><strong>Importante:</strong> Esta mini app adapta el contenido del eBook original con fines educativos e informativos. No diagnostica, previene ni trata enfermedades y no sustituye la valoración, recomendaciones ni tratamiento de un profesional de la salud.</div>
+</section>
+
+<section id="recipes" class="view">
+  <div class="section-title"><h3>🥤 Recetas y temas</h3><span id="recipeCount"></span></div>
+  <input id="search2" class="search" type="search" placeholder="Buscar por nombre, categoría o ingrediente...">
+  <div class="filterbar">
+    <span style="font-size:12px;color:var(--muted)">Combina búsqueda + categoría</span>
+    <button type="button" class="clearfilters" id="clearFilters">↺ Limpiar búsqueda y filtros</button>
+  </div>
+  <div class="categories" id="recipeCats" style="margin-top:12px"></div>
+  <div class="list" id="recipeList" style="margin-top:14px"></div>
+  <div id="detail" class="detail"></div>
+</section>
+
+<section id="fasting" class="view">
+  <div class="section-title"><h3>🌅 Jugos para beber en ayunas</h3><span>14 alimentos</span></div>
+  <p style="color:var(--muted);line-height:1.5">Esta sección resume la lista del eBook dedicada a frutas y preparaciones que el texto recomienda consumir en ayunas.</p>
+  <div id="fastingList" class="infoGrid"></div>
+  <div class="warning"><strong>Nota:</strong> Las afirmaciones de esta sección reflejan el contenido del eBook original. Antes de realizar cambios dietéticos con fines de salud, consulta a un profesional.</div>
+</section>
+
+<section id="favorites" class="view">
+  <div class="section-title"><h3>❤️ Favoritos</h3><button class="reset" id="clearFav">Vaciar favoritos</button></div>
+  <div id="favList" class="list"></div>
+  <div id="favDetail" class="detail"></div>
+</section>
+
+<section id="info" class="view">
+  <div class="section-title"><h3>📘 Información</h3><span>Antes de comenzar</span></div>
+  <div class="panel source-note"><h4>Sobre esta mini app</h4><p>La aplicación organiza en formato interactivo el índice, reglas, beneficios y fichas del eBook <b>Jugoterapia · Por una vida sana</b>.</p></div>
+
+  <div class="section-title"><h3>¿Por qué beber jugos?</h3><span>Introducción del eBook</span></div>
+  <div class="panel">
+    <h4>🍹 La idea central del libro</h4>
+    <p>El eBook parte de la importancia de cuidar el organismo por dentro y relaciona los jugos naturales con el aporte de nutrientes, enzimas vegetales e hidratación. También insiste en acompañar cualquier hábito de jugoterapia con alimentación equilibrada, ejercicio, descanso y consumo suficiente de agua.</p>
+  </div>
+  <div class="section-title"><h3>Beneficios descritos en el eBook</h3></div>
+  <div id="benefitsList" class="infoGrid"></div>
+  <div class="section-title"><h3>Reglas de oro</h3></div>
+  <div id="rulesList" class="infoGrid"></div>
+  <div class="warning"><strong>Lectura responsable:</strong> El propio eBook señala que los jugos por sí solos no garantizan una salud perfecta y que deben acompañarse de otros hábitos. Esta mini app añade además una advertencia explícita: ante cualquier condición médica, embarazo, uso de medicamentos o alimentación de niños y bebés, consulta siempre a un profesional de salud.</div>
+
+  <div class="section-title"><h3>🥕 Frutas, verduras y plantas utilizadas</h3><span>Págs. 50–52</span></div>
+  <div id="catalogList" class="catalog"></div>
+
+  <div class="panel" style="margin-top:14px"><h4>XentroPlus</h4><p>Mini app preparada para publicación y pruebas en GitHub Pages.</p></div>
+</section>
+</main>
+
+<nav class="bottom">
+<button class="active" data-nav="home"><b>⌂</b>Inicio</button>
+<button data-nav="recipes"><b>🔎</b>Buscar</button>
+<button data-nav="fasting"><b>🌅</b>Ayunas</button>
+<button data-nav="favorites"><b>♡</b>Favoritos</button>
+<button data-nav="info"><b>ⓘ</b>Info</button>
+</nav>
+</div>
+
+<script>
+const TOPICS=[{"id": "acidez", "title": "Acidez estomacal", "cat": "Digestión", "emoji": "🫚", "page": 8, "desc": "Tema gastrointestinal incluido en el eBook de Jugoterapia.", "ingredients": []}, {"id": "gastritis", "title": "Gastritis", "cat": "Digestión", "emoji": "🥭", "page": 8, "desc": "Tema gastrointestinal incluido en el eBook de Jugoterapia.", "ingredients": ["Ciruelas (mencionadas en la sección de jugos en ayunas como opción asociada a gastritis)"]}, {"id": "colitis", "title": "Colitis y colon irritable", "cat": "Digestión", "emoji": "🍏", "page": 9, "desc": "El eBook relaciona la manzana combinada con sábila y espinaca con el apoyo a estreñimiento y colitis crónica.", "ingredients": ["Manzana", "Sábila", "Espinaca"]}, {"id": "hemorroides", "title": "Hemorroides", "cat": "Digestión", "emoji": "🌿", "page": 10, "desc": "El eBook describe causas, síntomas, cuidados y una preparación a base de nabo y zanahoria.", "ingredients": ["1 nabo", "2 zanahorias grandes", "1/2 vaso de agua"], "recipe": "Licuar el nabo con las zanahorias y el agua. El eBook lo presenta dentro de sus recomendaciones para esta afección."}, {"id": "calculos-renales", "title": "Cálculos renales", "cat": "Riñones", "emoji": "💧", "page": 12, "desc": "El eBook incluye alternativas con melón, pepino y también sandía con pepino dentro de sus contenidos para riñones.", "ingredients": ["Melón con cáscara", "1/2 pepino"]}, {"id": "calculos-vesicula", "title": "Cálculos en la vesícula", "cat": "Riñones", "emoji": "🍋", "page": 13, "desc": "Ficha incluida en la sección de hígado y riñones del eBook.", "ingredients": []}, {"id": "diabetes", "title": "Diabetes", "cat": "Bienestar", "emoji": "🩺", "page": 14, "desc": "Ficha incluida en la sección de hígado y riñones del eBook. El contenido debe entenderse únicamente como material educativo del libro.", "ingredients": []}, {"id": "rinones", "title": "Inflamación de riñones", "cat": "Riñones", "emoji": "💧", "page": 15, "desc": "El eBook propone aumentar agua y alimentos específicos y presenta una bebida con zanahoria, lima y miel como parte de sus recomendaciones.", "ingredients": ["Jugo de zanahoria", "Zumo de lima", "1 cucharada de miel"], "recipe": "Según el eBook, se toma antes del desayuno; también menciona una infusión de apio y pelo de choclo."}, {"id": "artritis", "title": "Artritis reumática", "cat": "Articulaciones", "emoji": "🦴", "page": 16, "desc": "Tema incluido en la sección de enfermedades musculares y óseas.", "ingredients": []}, {"id": "acido-urico", "title": "Exceso de ácido úrico", "cat": "Articulaciones", "emoji": "🦶", "page": 17, "desc": "El eBook presenta una alternancia de cítricos y una bebida nocturna con remolacha, pepino y zanahoria.", "ingredients": ["1/2 remolacha", "1/2 pepinillo con cáscara", "2 zanahorias grandes", "1/2 vaso de agua tibia", "Miel"], "recipe": "El eBook indica licuar estos ingredientes y lo acompaña con recomendaciones alimentarias."}, {"id": "osteoporosis", "title": "Osteoporosis", "cat": "Articulaciones", "emoji": "🦴", "page": 18, "desc": "Tema incluido en la sección de enfermedades musculares y óseas.", "ingredients": []}, {"id": "reumatismo", "title": "Reumatismo", "cat": "Articulaciones", "emoji": "🌱", "page": 19, "desc": "Tema incluido en la sección de enfermedades musculares y óseas.", "ingredients": []}, {"id": "colesterol", "title": "Colesterol alto", "cat": "Corazón", "emoji": "❤️", "page": 20, "desc": "El eBook menciona aguacate y ciruelas pasas en su sección de jugos en ayunas dentro de recomendaciones relacionadas con colesterol.", "ingredients": ["Aguacate", "Ciruelas pasas"]}, {"id": "hipertension", "title": "Hipertensión", "cat": "Corazón", "emoji": "❤️", "page": 21, "desc": "Ficha incluida en el índice del eBook.", "ingredients": []}, {"id": "sobrepeso", "title": "Sobrepeso", "cat": "Mujer", "emoji": "⚖️", "page": 22, "desc": "El eBook lo relaciona con sedentarismo, alimentación grasosa y bajo consumo de agua, y propone una bebida de apio, piña y berros.", "ingredients": ["3 tallos de apio", "1 taza de piña picada", "1 manojo de berros", "Miel"], "recipe": "Licuar los ingredientes. El eBook lo presenta para consumo en ayuno y por la noche."}, {"id": "celulitis", "title": "Celulitis", "cat": "Mujer", "emoji": "✨", "page": 23, "desc": "Ficha incluida en el bloque de belleza del eBook.", "ingredients": []}, {"id": "diuretico", "title": "Jugo diurético", "cat": "Vitalidad", "emoji": "💧", "page": 24, "desc": "El eBook contiene un jugo diurético específico y también menciona combinaciones con sandía y pepino en su sección de ayuno.", "ingredients": ["Cáscara de sandía", "Pepino"]}, {"id": "desintoxicante", "title": "Jugo desintoxicante", "cat": "Vitalidad", "emoji": "🌿", "page": 25, "desc": "Preparación incluida como bonus en la sección de belleza/bienestar del eBook.", "ingredients": []}, {"id": "manchas", "title": "Manchas o paños", "cat": "Belleza", "emoji": "✨", "page": 26, "desc": "Ficha de cuidado de la piel incluida en el eBook.", "ingredients": []}, {"id": "varices", "title": "Várices", "cat": "Corazón", "emoji": "🦵", "page": 27, "desc": "El eBook recomienda jugos de zanahoria, naranja, toronja o uva y complementa con hábitos de movimiento y cuidado de piernas.", "ingredients": ["Zanahoria o naranja o toronja o uva"], "recipe": "El eBook plantea beber uno de estos jugos en ayunas y por la tarde."}, {"id": "colico", "title": "Cólico premenstrual", "cat": "Mujer", "emoji": "🌸", "page": 28, "desc": "Ficha incluida en el bloque de afecciones propias de la mujer.", "ingredients": []}, {"id": "urinaria", "title": "Infección de vías urinarias", "cat": "Mujer", "emoji": "💧", "page": 29, "desc": "Ficha incluida en el bloque de afecciones propias de la mujer.", "ingredients": []}, {"id": "vaginal", "title": "Infección vaginal", "cat": "Mujer", "emoji": "🌸", "page": 30, "desc": "Ficha incluida en el bloque de afecciones propias de la mujer.", "ingredients": []}, {"id": "menopausia", "title": "Menopausia", "cat": "Mujer", "emoji": "🌷", "page": 31, "desc": "El eBook propone una combinación de kiwi, manzana verde y guayaba dentro de su enfoque para esta etapa.", "ingredients": ["2 kiwis maduros", "1 manzana verde con cáscara", "2 guayabas maduras"], "recipe": "Licuar los ingredientes. El eBook lo presenta para consumo en ayuno y por la tarde."}, {"id": "piel-grasa", "title": "Piel grasa", "cat": "Belleza", "emoji": "✨", "page": 32, "desc": "El eBook ofrece dos alternativas de jugo para su sección de piel grasa.", "ingredients": ["10 frutillas", "1 pepinillo", "1 cucharada de levadura de cerveza", "Miel"], "recipe": "Licuar los ingredientes. Alternativa del eBook: zanahoria, manzana, apio y miel."}, {"id": "piel-seca", "title": "Piel seca", "cat": "Belleza", "emoji": "🧴", "page": 33, "desc": "Ficha de cuidado de la piel incluida en el eBook.", "ingredients": []}, {"id": "acne", "title": "Acné o espinillas", "cat": "Belleza", "emoji": "🌿", "page": 34, "desc": "Ficha de cuidado de la piel incluida en el eBook.", "ingredients": []}, {"id": "cabello-seco", "title": "Cabello seco", "cat": "Cabello", "emoji": "💇", "page": 35, "desc": "El eBook incluye una combinación con zanahoria, rábanos y col; también presenta otra alternativa frutal.", "ingredients": ["2 zanahorias medianas", "6 rábanos", "1 hoja grande de col"], "recipe": "Lavar y licuar. El eBook también menciona una combinación con piña, uvas y mandarina."}, {"id": "calvicie", "title": "Calvicie", "cat": "Cabello", "emoji": "💇", "page": 36, "desc": "El eBook relaciona este tema con vitamina B6, ácido fólico, estrés y otros factores, e incluye una bebida de zanahoria, remolacha y espinaca.", "ingredients": ["1 zanahoria grande", "1/4 de remolacha", "5 hojas de espinaca"], "recipe": "Licuar y beber según la frecuencia indicada en el eBook. También incluye cuidados externos del cuero cabelludo."}, {"id": "caspa", "title": "Caspa", "cat": "Cabello", "emoji": "🥝", "page": 37, "desc": "Una de las recetas recuperadas del eBook combina zanahoria, uvas y kiwi.", "ingredients": ["1 zanahoria grande", "20 uvas", "2 kiwis maduros"], "recipe": "Licuar y consumir fresco."}, {"id": "mal-aliento", "title": "Mal aliento", "cat": "Hombre", "emoji": "🌱", "page": 38, "desc": "Ficha incluida en el bloque de jugoterapia vitalizante / enfermedades típicas del hombre.", "ingredients": []}, {"id": "alcoholismo", "title": "Alcoholismo", "cat": "Hombre", "emoji": "🍃", "page": 39, "desc": "Ficha incluida en el bloque de enfermedades típicas del hombre.", "ingredients": []}, {"id": "impotencia", "title": "Impotencia sexual", "cat": "Hombre", "emoji": "👨", "page": 40, "desc": "El eBook incluye dos alternativas: manzana verde con lechuga y jengibre, o zanahoria con huevo tibio y miel.", "ingredients": ["2 manzanas verdes con cáscara", "6 hojas de lechuga", "1 cucharada de jengibre en polvo"], "recipe": "Licuar. El eBook presenta una segunda alternativa con zanahorias, huevo tibio y miel."}, {"id": "prostata", "title": "Inflamación de la próstata", "cat": "Hombre", "emoji": "👨", "page": 41, "desc": "El eBook también menciona sandía y pepino dentro de sus combinaciones asociadas a bienestar renal y próstata.", "ingredients": ["Cáscara de sandía", "Pepino"]}, {"id": "colicos-bebe", "title": "Cólicos en bebés", "cat": "Niños", "emoji": "👶", "page": 42, "desc": "El eBook explica posibles desencadenantes de cólicos en lactantes y enfatiza revisar alimentación y consultar al médico ante cambios de fórmula o medicamentos.", "ingredients": []}, {"id": "resfriados", "title": "Gripes o resfriados", "cat": "Niños", "emoji": "🍊", "page": 43, "desc": "Ficha incluida en la sección de niños y lactantes.", "ingredients": []}, {"id": "infeccion-intestinal", "title": "Infección intestinal", "cat": "Niños", "emoji": "🍎", "page": 44, "desc": "Ficha incluida en la sección de niños y lactantes.", "ingredients": []}, {"id": "anemia-ninos", "title": "Anemia en niños", "cat": "Niños", "emoji": "🍅", "page": 46, "desc": "El eBook presenta alternativas con tomate, zanahoria y espinaca, o zanahoria, remolacha y manzana verde para niños mayores de 2 años.", "ingredients": ["1 tomate riñón", "1 zanahoria", "10 hojas de espinaca"], "recipe": "Licuar. Alternativa del eBook: zanahoria, 1/2 remolacha y manzana verde. Para menores de 2 años el texto ofrece recomendaciones distintas."}, {"id": "anemia-adultos", "title": "Anemia en adultos", "cat": "Vitalidad", "emoji": "🩸", "page": 47, "desc": "Ficha multivitamínica incluida en el eBook.", "ingredients": []}, {"id": "anemia-embarazo", "title": "Anemia en el embarazo", "cat": "Mujer", "emoji": "🤰", "page": 48, "desc": "Ficha multivitamínica incluida en el eBook para el embarazo.", "ingredients": []}, {"id": "envejecimiento", "title": "Envejecimiento prematuro", "cat": "Vitalidad", "emoji": "🌿", "page": 49, "desc": "El eBook propone una combinación antioxidante de nabo, manzana verde y espinaca, con otra alternativa de aguacate, zanahoria y brócoli.", "ingredients": ["1 nabo mediano", "1 manzana verde", "6 hojas de espinaca"], "recipe": "Licuar. Alternativa del eBook: aguacate, zanahoria y brócoli."}];
+const FASTING=[["Aguacate", "El eBook lo relaciona con colesterol, hígado, vitalidad y anemia."], ["Ciruelas", "El texto destaca hierro, potasio y magnesio y las relaciona con hemoglobina y gastritis."], ["Ciruelas pasas", "El eBook destaca su fibra y las relaciona con efecto laxante y colesterol."], ["Frutilla", "Fuente de vitamina C según el eBook."], ["Mandarina", "El texto la menciona dentro de opciones diuréticas y para úlceras."], ["Mango", "El eBook lo vincula con fibra, betacaroteno y estreñimiento."], ["Manzana", "El texto la relaciona con el tubo digestivo y presenta combinaciones con sábila y espinaca."], ["Melón", "El eBook propone melón con cáscara y pepino dentro de sus opciones para riñones."], ["Naranja", "El texto destaca vitamina C, hierro y betacaroteno."], ["Pera", "El eBook la relaciona con náuseas, mareos, indigestión y acidez."], ["Piña", "El texto destaca vitamina C y bromelina y la relaciona con digestión."], ["Sandía", "El eBook la presenta como antioxidante y menciona cáscara de sandía con pepino como diurético."], ["Toronja", "El texto destaca vitamina C y bioflavonoides."], ["Uva", "Incluida entre los jugos en ayunas del eBook."]];
+const RULES=["Consumir los jugos con el estómago vacío cuando así lo indique el eBook.", "En el desayuno, el libro sugiere beber primero el jugo y esperar aproximadamente 10 minutos antes de los demás alimentos.", "Tomar los jugos inmediatamente después de prepararlos; el eBook desaconseja almacenarlos, incluso refrigerados.", "No añadir azúcar a los jugos naturales.", "El eBook recomienda evitar, cuando sea posible, diluir los jugos o extractos con agua.", "El texto desaconseja mezclar frutas ácidas entre sí o con otras frutas dentro de un mismo jugo.", "El eBook enumera como frutas ácidas naranja, mandarina, piña, toronja, limón, maracuyá, tamarindo y guayaba.", "El libro desaconseja mezclar leche con frutas ácidas.", "El texto también recomienda no combinar entre sí varias frutas que considera diuréticas, como melón, papaya, sandía y piña.", "Los jugos deben entenderse como complemento de otros hábitos saludables y no como sustituto de atención médica."];
+const BENEFITS=[["Antioxidantes", "El eBook los asocia con la protección frente a procesos de oxidación celular."], ["Proteínas", "El texto las relaciona con transporte de elementos y diferentes reacciones del organismo."], ["Vitamina A", "El eBook la vincula con piel, visión y procesos enzimáticos; menciona zanahoria, melón, durazno y espinaca."], ["Complejo B", "El texto lo relaciona con cerebro, sistema nervioso, circulación, crecimiento y fatiga."], ["Vitamina C", "El eBook la vincula con defensas y envejecimiento celular; menciona limón, apio y guayaba."], ["Vitamina D", "El texto la asocia con fijación del calcio y salud ósea."], ["Vitamina E", "El eBook la relaciona con fatiga y protección de las células y la piel."], ["Vitamina K", "El texto la vincula con sangre y coagulación; menciona col y espinaca."], ["Fibra", "El eBook la relaciona con funcionamiento digestivo, estreñimiento, irritación intestinal y hemorroides."], ["Enzimas", "El texto las asocia con transformación y asimilación de alimentos durante la digestión."], ["Agua", "El eBook destaca hidratación y apoyo a la digestión."], ["Clorofila", "El texto la vincula con vegetales verdes."]];
+const CATALOG=["Papa", "Papaya", "Limón", "Tomate riñón", "Guineo", "Pepinillo", "Granadilla", "Pera", "Apio", "Manzanas", "Nabo", "Piña", "Zanahoria", "Sandía", "Brócoli", "Remolacha", "Rábano"];
+const CATS=["Todos", "Digestión", "Riñones", "Corazón", "Articulaciones", "Mujer", "Belleza", "Cabello", "Hombre", "Niños", "Vitalidad", "Bienestar"];
+let selectedCat="Todos";
+
+function storeGet(k, fallback){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function storeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let favorites=storeGet("jugoterapia_favorites",[]);
+
+function isFav(id){return favorites.includes(id)}
+function toggleFav(id){
+  if(isFav(id)) favorites=favorites.filter(x=>x!==id);
+  else favorites.push(id);
+  storeSet("jugoterapia_favorites",favorites);
+  renderFavorites();
+  const d=document.querySelector('#detail .favorite');
+  if(d && d.dataset.id===id){d.classList.toggle('on',isFav(id));d.textContent=isFav(id)?'♥':'♡'}
+}
+
+function topicSearchText(t){return [t.title,t.cat,t.desc,...(t.ingredients||[])].join(" ").toLowerCase()}
+
+function topicCard(t){
+  return `<button class="card" data-topic="${t.id}">
+    <span class="icon">${t.emoji}</span>
+    <span class="cardtext"><b>${t.title}</b><span>${t.cat} · pág. ${t.page}</span></span>
+    <span class="chev">›</span>
+  </button>`;
+}
+
+function detailHTML(t){
+  const ing=(t.ingredients&&t.ingredients.length)
+    ? `<div class="panel"><h4>🥕 Ingredientes / elementos mencionados</h4><ul>${t.ingredients.map(x=>`<li>${x}</li>`).join("")}</ul></div>`
+    : `<div class="panel"><h4>📖 Contenido del eBook</h4><p>Esta ficha forma parte del índice original. En esta versión se conserva la referencia al tema y a su página para mantener la estructura de consulta.</p></div>`;
+  const recipe=t.recipe?`<div class="panel"><h4>🥤 Preparación descrita</h4><p>${t.recipe}</p></div>`:"";
+  return `<div class="detailtop"><div><span class="badge">${t.cat}</span><h2>${t.emoji} ${t.title}</h2><div class="page">Fuente: eBook · página ${t.page}</div></div>
+  <button class="favorite ${isFav(t.id)?'on':''}" data-id="${t.id}" aria-label="Favorito">${isFav(t.id)?'♥':'♡'}</button></div>
+  <div class="panel"><h4>🌿 Resumen</h4><p>${t.desc}</p></div>
+  ${ing}${recipe}
+  <div class="panel source-note"><h4>⚕️ Uso responsable</h4><p>Esta ficha reproduce o resume contenido del eBook; no debe interpretarse como diagnóstico ni prescripción médica.</p></div>
+  <button class="closebtn" type="button">Cerrar ficha</button>`;
+}
+
+function showDetail(id, targetId="detail"){
+ const t=TOPICS.find(x=>x.id===id); if(!t)return;
+ const el=document.getElementById(targetId); el.innerHTML=detailHTML(t); el.classList.add("show");
+ el.querySelector(".favorite").addEventListener("click",e=>toggleFav(e.currentTarget.dataset.id));
+ el.querySelector(".closebtn").addEventListener("click",()=>el.classList.remove("show"));
+ el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderCats(containerId, handler){
+ const box=document.getElementById(containerId);
+ box.innerHTML=CATS.map(c=>`<button class="cat ${c===selectedCat?'active':''}" data-cat="${c}">${c}</button>`).join("");
+ box.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>handler(b.dataset.cat)));
+}
+
+function renderRecipes(){
+ const q=document.getElementById("search2").value.trim().toLowerCase();
+ const arr=TOPICS.filter(t=>(selectedCat==="Todos"||t.cat===selectedCat)&&topicSearchText(t).includes(q));
+ document.getElementById("recipeCount").textContent=arr.length+" fichas";
+ document.getElementById("recipeList").innerHTML=arr.length?arr.map(topicCard).join(""):`<div class="empty">No encontramos coincidencias.</div>`;
+ document.querySelectorAll("#recipeList [data-topic]").forEach(b=>b.addEventListener("click",()=>showDetail(b.dataset.topic)));
+}
+
+function renderFeatured(){
+ const ids=["piel-grasa","sobrepeso","menopausia","cabello-seco","hemorroides","envejecimiento"];
+ const arr=ids.map(id=>TOPICS.find(t=>t.id===id)).filter(Boolean);
+ document.getElementById("featured").innerHTML=arr.map(topicCard).join("");
+ document.querySelectorAll("#featured [data-topic]").forEach(b=>b.addEventListener("click",()=>{showView("recipes");showDetail(b.dataset.topic)}));
+}
+
+function renderFavorites(){
+ const arr=favorites.map(id=>TOPICS.find(t=>t.id===id)).filter(Boolean);
+ document.getElementById("favList").innerHTML=arr.length?arr.map(topicCard).join(""):`<div class="empty">Todavía no has guardado favoritos.<br>Abre una ficha y toca ♡.</div>`;
+ document.querySelectorAll("#favList [data-topic]").forEach(b=>b.addEventListener("click",()=>showDetail(b.dataset.topic,"favDetail")));
+}
+
+function renderStatic(){
+ document.getElementById("fastingList").innerHTML=FASTING.map(x=>`<div class="infoCard"><b>🍃 ${x[0]}</b><p>${x[1]}</p></div>`).join("");
+ document.getElementById("benefitsList").innerHTML=BENEFITS.map(x=>`<div class="infoCard"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("");
+ document.getElementById("rulesList").innerHTML=RULES.map((x,i)=>`<div class="infoCard"><b>Regla ${i+1}</b><p>${x}</p></div>`).join("");
+ document.getElementById("catalogList").innerHTML=CATALOG.map(x=>`<div class="infoCard"><b>🥬 ${x}</b><p>Ingrediente incluido en el catálogo final del eBook.</p></div>`).join("");
+}
+
+function showView(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+ document.querySelectorAll(".bottom [data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="favorites")renderFavorites();
+}
+
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.nav)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
+
+document.getElementById("search").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+   const q=e.currentTarget.value.trim();
+   showView("recipes");
+   document.getElementById("search2").value=q;
+   renderRecipes();
+ }
+});
+document.getElementById("search2").addEventListener("input",renderRecipes);
+
+function catHandler(c){selectedCat=c;renderCats("recipeCats",catHandler);renderRecipes()}
+function homeCatHandler(c){selectedCat=c;showView("recipes");renderCats("recipeCats",catHandler);renderRecipes()}
+
+
+document.getElementById("clearFilters").addEventListener("click",()=>{
+ selectedCat="Todos";
+ document.getElementById("search2").value="";
+ document.getElementById("search").value="";
+ document.getElementById("detail").classList.remove("show");
+ renderCats("recipeCats",catHandler);
+ renderCats("homeCats",homeCatHandler);
+ renderRecipes();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+document.getElementById("clearFav").addEventListener("click",()=>{
+ if(confirm("¿Deseas eliminar todos tus favoritos?")){favorites=[];storeSet("jugoterapia_favorites",favorites);renderFavorites();}
+});
+
+document.getElementById("totalCount").textContent=TOPICS.length+" fichas";
+renderCats("homeCats",homeCatHandler);
+renderCats("recipeCats",catHandler);
+renderFeatured();
+renderRecipes();
+renderFavorites();
+renderStatic();
+</script>
+</body>
+</html>
