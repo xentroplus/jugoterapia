@@ -82,11 +82,37 @@ a.web{color:var(--green);font-weight:700;text-decoration:none}
 }
 .home-clear-wrap{display:flex;justify-content:flex-end;margin-top:10px}
 
+
+.update-banner{
+  display:none;
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:78px;
+  width:min(92%,520px);
+  z-index:100;
+  background:#173522;
+  color:#fff;
+  border-radius:16px;
+  padding:12px 14px;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+.update-banner.show{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.update-banner button{border:0;background:#fff;color:#173522;border-radius:11px;padding:8px 10px;font-weight:700;cursor:pointer}
+.update-banner small{display:block;color:#dce8df;margin-top:2px}
+
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jugoterapia">
+
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo">🍹</div><div><h1>Jugoterapia</h1><p>Por una vida sana · XentroPlus</p></div><span class="version-badge">v3.0</span></div></header>
+<header><div class="brand"><div class="logo">🍹</div><div><h1>Jugoterapia</h1><p>Por una vida sana · XentroPlus</p></div><span class="version-badge">v4.0</span></div></header>
 
 <main>
 <section id="home" class="view active">
@@ -159,9 +185,15 @@ a.web{color:var(--green);font-weight:700;text-decoration:none}
   <div class="section-title"><h3>🥕 Frutas, verduras y plantas utilizadas</h3><span>Págs. 50–52</span></div>
   <div id="catalogList" class="catalog"></div>
 
-  <div class="panel" style="margin-top:14px"><h4>XentroPlus</h4><p>Mini app preparada para publicación y pruebas en GitHub Pages.</p><p style="margin-top:8px"><b>Versión actual: v3.0</b></p></div>
+  <div class="panel" style="margin-top:14px"><h4>XentroPlus</h4><p>Mini app preparada para publicación y pruebas en GitHub Pages.</p><p style="margin-top:8px"><b>Versión actual: v4.0</b></p></div>
 </section>
 </main>
+
+
+<div id="updateBanner" class="update-banner" role="status" aria-live="polite">
+  <div><b>Nueva versión disponible</b><small>Actualiza Jugoterapia sin reinstalarla.</small></div>
+  <button type="button" id="updateNow">Actualizar</button>
+</div>
 
 <nav class="bottom">
 <button class="active" data-nav="home"><b>⌂</b>Inicio</button>
@@ -318,6 +350,50 @@ renderFeatured();
 renderRecipes();
 renderFavorites();
 renderStatic();
+
+// PWA: registro y actualización
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const reg = await navigator.serviceWorker.register("./service-worker.js", {scope:"./"});
+
+      // Busca actualizaciones al abrir la app
+      reg.update().catch(()=>{});
+
+      function showUpdate(worker){
+        const banner = document.getElementById("updateBanner");
+        const btn = document.getElementById("updateNow");
+        if (!banner || !btn) return;
+        banner.classList.add("show");
+        btn.onclick = () => {
+          worker.postMessage({type:"SKIP_WAITING"});
+        };
+      }
+
+      if (reg.waiting) showUpdate(reg.waiting);
+
+      reg.addEventListener("updatefound", () => {
+        const worker = reg.installing;
+        if (!worker) return;
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "installed" && navigator.serviceWorker.controller) {
+            showUpdate(worker);
+          }
+        });
+      });
+
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+    } catch (err) {
+      console.log("Service worker no disponible:", err);
+    }
+  });
+}
+
 </script>
 </body>
 </html>
