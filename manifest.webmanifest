@@ -1,26 +1,22 @@
 {
-  "name": "Jugoterapia · XentroPlus",
+  "name": "Jugoterapia · Por una vida sana",
   "short_name": "Jugoterapia",
-  "description": "Mini app interactiva basada en el eBook Jugoterapia.",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2f7d32",
-  "orientation": "portrait-primary",
+  "background_color": "#fffdf7",
+  "theme_color": "#245b36",
+  "description": "Mini app v6.0 auditada y estructurada manualmente a partir del eBook Jugoterapia · Por una vida sana.",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
